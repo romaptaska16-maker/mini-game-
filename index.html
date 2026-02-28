@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Весёлая мини-игра</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Comic Sans MS, Arial, sans-serif;
+        background: linear-gradient(135deg, #ffccff, #ccffff);
+        text-align: center;
+    }
+
+    h1 {
+        color: #ff6600;
+        margin-top: 20px;
+    }
+
+    .game-box {
+        background: white;
+        width: 350px;
+        margin: 30px auto;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .score {
+        font-size: 20px;
+        color: #0066cc;
+        margin-bottom: 10px;
+    }
+
+    .question {
+        font-size: 22px;
+        margin: 15px 0;
+    }
+
+    input {
+        padding: 8px;
+        font-size: 18px;
+        width: 80px;
+        text-align: center;
+        border-radius: 10px;
+        border: 2px solid #66ccff;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 15px;
+        background: #4CAF50;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+
+    .message {
+        margin-top: 15px;
+        font-size: 18px;
+        min-height: 25px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎉 Весёлая математика 🎉</h1>
+
+<div class="game-box">
+    <div class="score">Баллы: <span id="score">0</span></div>
+    <div class="question" id="question"></div>
+    <input type="number" id="answer">
+    <br>
+    <button onclick="checkAnswer()">Ответить</button>
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+let num1, num2;
+let score = 0;
+
+function generateQuestion() {
+    num1 = Math.floor(Math.random() * 10);
+    num2 = Math.floor(Math.random() * 10);
+    document.getElementById("question").innerText =
+        num1 + " + " + num2 + " = ?";
+}
+
+function checkAnswer() {
+    let userAnswer = Number(document.getElementById("answer").value);
+    let correct = num1 + num2;
+
+    if (userAnswer === correct) {
+        score++;
+        document.getElementById("message").innerText = "Молодец! ⭐";
+    } else {
+        document.getElementById("message").innerText =
+            "Неправильно! Правильный ответ: " + correct;
+    }
+
+    document.getElementById("score").innerText = score;
+    document.getElementById("answer").value = "";
+    generateQuestion();
+}
+
+generateQuestion();
+</script>
+
+</body>
+</html>
